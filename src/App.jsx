@@ -14,6 +14,7 @@ import DebtsPage from "./pages/DebtsPage";
 import IncomePage from "./pages/IncomePage";
 import ExpensesPage from "./pages/ExpensesPage";
 import PlanPage from "./pages/PlanPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 export default function App() {
   return (
@@ -37,6 +38,8 @@ export default function App() {
               <Route path="plan" element={<PlanPage />} />
             </Route>
           </Route>
+
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

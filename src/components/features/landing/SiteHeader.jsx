@@ -3,7 +3,7 @@ import { LogoMark } from "../../brand/LogoMark";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-navy/8 bg-brand-light/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-brand-navy/8 bg-white/55 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6)]">
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2.5 shrink-0">
           <LogoMark size={30} />

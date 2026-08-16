@@ -8,7 +8,7 @@ export function ProtectedRoute() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: "#07090f" }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: "#F7FAFC" }}>
         <LoadingState label="Loading your account…" />
       </div>
     );

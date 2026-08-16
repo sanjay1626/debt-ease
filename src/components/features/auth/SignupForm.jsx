@@ -6,6 +6,7 @@ import { ErrorBanner } from "../../ui/ErrorBanner";
 
 export function SignupForm() {
   const { signUp } = useAuth();
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -17,6 +18,10 @@ export function SignupForm() {
     e.preventDefault();
     setError("");
 
+    if (!fullName.trim()) {
+      setError("Enter your name.");
+      return;
+    }
     if (password.length < 8) {
       setError("Password must be at least 8 characters.");
       return;
@@ -27,7 +32,7 @@ export function SignupForm() {
     }
 
     setSubmitting(true);
-    const { error: signUpError } = await signUp(email, password);
+    const { error: signUpError } = await signUp(email, password, fullName.trim());
     setSubmitting(false);
     if (signUpError) {
       setError(signUpError.message);
@@ -51,6 +56,19 @@ export function SignupForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       <ErrorBanner message={error} />
+
+      <InputField label="Full Name" htmlFor="signup-name">
+        <input
+          id="signup-name"
+          type="text"
+          required
+          autoComplete="name"
+          className={inputCls}
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+          placeholder="Jane Doe"
+        />
+      </InputField>
 
       <InputField label="Email" htmlFor="signup-email">
         <input

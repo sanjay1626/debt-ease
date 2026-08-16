@@ -2,11 +2,24 @@ import { useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { fmt } from "../../../utils/format";
 import { ExpenseForm } from "./ExpenseForm";
+import { DeleteConfirm } from "../../ui/DeleteConfirm";
 
 export function ExpenseListItem({ expense, onUpdate, onDelete, savingId, deletingId }) {
   const [editing, setEditing] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const isSaving = savingId === expense.id;
   const isDeleting = deletingId === expense.id;
+
+  if (confirmingDelete) {
+    return (
+      <DeleteConfirm
+        label={expense.name}
+        deleting={isDeleting}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={() => onDelete(expense.id)}
+      />
+    );
+  }
 
   if (editing) {
     return (
@@ -52,7 +65,7 @@ export function ExpenseListItem({ expense, onUpdate, onDelete, savingId, deletin
             <Pencil className="w-3.5 h-3.5" />
           </button>
           <button
-            onClick={() => onDelete(expense.id)}
+            onClick={() => setConfirmingDelete(true)}
             disabled={isDeleting}
             aria-label={`Delete ${expense.name}`}
             className="text-brand-gray hover:text-rose-600 transition-colors p-1 disabled:opacity-50"
@@ -75,7 +88,6 @@ export function ExpenseListItem({ expense, onUpdate, onDelete, savingId, deletin
           <div className="text-slate-600 font-bold">{expense.due_day ?? "Variable"}</div>
         </div>
       </div>
-      {isDeleting && <div className="text-xs text-brand-gray mt-2">Deleting…</div>}
     </div>
   );
 }

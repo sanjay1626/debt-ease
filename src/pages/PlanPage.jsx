@@ -35,7 +35,7 @@ export default function PlanPage() {
       const data = await listDebts(user.id);
       const active = data.filter((d) => d.status !== "paid_off" && d.status !== "closed");
       setDebts(active);
-      const totalMinimums = sum(active, (d) => Number(d.minimum_payment));
+      const totalMinimums = Math.round(sum(active, (d) => Number(d.minimum_payment)) * 100) / 100;
       setBudgetInput(totalMinimums > 0 ? String(totalMinimums) : "");
     } catch (err) {
       setError(err.message);
@@ -48,7 +48,7 @@ export default function PlanPage() {
     fetchDebts();
   }, [fetchDebts]);
 
-  const totalMinimums = useMemo(() => sum(debts, (d) => Number(d.minimum_payment)), [debts]);
+  const totalMinimums = useMemo(() => Math.round(sum(debts, (d) => Number(d.minimum_payment)) * 100) / 100, [debts]);
   const monthlyBudget = Number(budgetInput) || 0;
 
   const comparisons = useMemo(() => {

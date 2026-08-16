@@ -37,9 +37,10 @@ npm run build   # outputs to dist/
 `dist/` is a static site — deploy it to any static host (Vercel, Netlify,
 Cloudflare Pages, S3+CloudFront, etc.). Configure the host to serve
 `index.html` for unknown paths (SPA fallback), since routing is client-side
-(react-router).
+(react-router). `vercel.json` at the repo root already does this for Vercel;
+other hosts need the equivalent rewrite rule configured manually.
 
-## Pre-launch checklist (partial — this gate only)
+## Pre-launch checklist
 
 - [ ] `npm run lint`, `npm run test`, `npm run build` all pass
 - [ ] Supabase migrations applied to the production project
@@ -47,8 +48,9 @@ Cloudflare Pages, S3+CloudFront, etc.). Configure the host to serve
 - [ ] Redirect URLs configured for the production origin
 - [ ] "Confirm email" enabled in Supabase Auth settings (required in production)
 - [ ] No `.env` file committed to version control
-- [ ] `/privacy` and `/terms` reviewed — they currently contain honest MVP
-      placeholder text, not final legal copy; replace before public launch
+- [ ] `/privacy` and `/terms` contain real beta-stage policies (not placeholder
+      text), but haven't had a lawyer's review — fine for a small beta,
+      worth a real legal review before a public launch
 
 Remaining launch-readiness items (Stripe/Plaid exclusions, full financial
 disclaimers, delete-account flow, etc.) are tracked against the phases not

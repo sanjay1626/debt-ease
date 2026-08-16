@@ -12,6 +12,7 @@ export function AppLayout() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const displayName = user?.user_metadata?.full_name || user?.email;
 
   async function handleSignOut() {
     setMenuOpen(false);
@@ -27,7 +28,7 @@ export function AppLayout() {
         background: "radial-gradient(ellipse 70% 50% at 15% 0%, rgba(217,243,238,0.7), transparent), radial-gradient(ellipse 60% 40% at 100% 20%, rgba(47,128,237,0.06), transparent), #F7FAFC",
       }}
     >
-      <header className="border-b border-brand-navy/8 bg-brand-light/85 backdrop-blur-xl sticky top-0 z-40">
+      <header className="border-b border-brand-navy/8 bg-white/55 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6)] sticky top-0 z-40">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
           <div className="flex items-center gap-2.5 shrink-0">
             <LogoMark size={32} />
@@ -53,13 +54,13 @@ export function AppLayout() {
               className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-brand-navy/5 text-xs text-brand-navy"
             >
               <span className="w-6 h-6 rounded-full bg-brand-blue/15 text-brand-blue flex items-center justify-center font-bold">
-                {user?.email?.[0]?.toUpperCase() ?? "?"}
+                {displayName?.[0]?.toUpperCase() ?? "?"}
               </span>
-              <span className="hidden sm:inline">{user?.email}</span>
+              <span className="hidden sm:inline">{displayName}</span>
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 mt-2 w-52 rounded-xl p-2 border border-brand-navy/10 shadow-lg z-50 bg-white">
+              <div className="absolute right-0 mt-2 w-52 rounded-xl p-2 border border-white/50 z-50 bg-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_20px_40px_-12px_rgba(16,42,67,0.25),inset_0_1px_0_0_rgba(255,255,255,0.6)]">
                 <button
                   onClick={handleSignOut}
                   className="w-full flex items-center gap-2 px-3 py-2 rounded hover:bg-brand-light text-left text-brand-navy text-sm"

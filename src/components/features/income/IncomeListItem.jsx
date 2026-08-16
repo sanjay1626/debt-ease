@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { fmt } from "../../../utils/format";
 import { IncomeForm } from "./IncomeForm";
+import { DeleteConfirm } from "../../ui/DeleteConfirm";
 
 const FREQUENCY_LABELS = {
   weekly: "Weekly",
@@ -21,9 +22,21 @@ function isStale(nextPayDate) {
 
 export function IncomeListItem({ income, onUpdate, onDelete, savingId, deletingId }) {
   const [editing, setEditing] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const isSaving = savingId === income.id;
   const isDeleting = deletingId === income.id;
   const stale = isStale(income.next_pay_date);
+
+  if (confirmingDelete) {
+    return (
+      <DeleteConfirm
+        label={income.name}
+        deleting={isDeleting}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={() => onDelete(income.id)}
+      />
+    );
+  }
 
   if (editing) {
     return (
@@ -64,7 +77,7 @@ export function IncomeListItem({ income, onUpdate, onDelete, savingId, deletingI
             <Pencil className="w-3.5 h-3.5" />
           </button>
           <button
-            onClick={() => onDelete(income.id)}
+            onClick={() => setConfirmingDelete(true)}
             disabled={isDeleting}
             aria-label={`Delete ${income.name}`}
             className="text-brand-gray hover:text-rose-600 transition-colors p-1 disabled:opacity-50"
@@ -86,7 +99,6 @@ export function IncomeListItem({ income, onUpdate, onDelete, savingId, deletingI
       {stale && (
         <div className="text-xs text-amber-600 mt-2">This payday looks out of date — update it for an accurate Safe-to-Pay number.</div>
       )}
-      {isDeleting && <div className="text-xs text-brand-gray mt-2">Deleting…</div>}
     </div>
   );
 }

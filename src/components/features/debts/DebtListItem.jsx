@@ -4,6 +4,7 @@ import { fmt } from "../../../utils/format";
 import { DebtForm } from "./DebtForm";
 import { RecordPaymentForm } from "./RecordPaymentForm";
 import { PaymentHistoryList } from "./PaymentHistoryList";
+import { DeleteConfirm } from "../../ui/DeleteConfirm";
 
 const DEBT_TYPE_LABELS = {
   credit_card: "Credit Card",
@@ -15,7 +16,7 @@ const DEBT_TYPE_LABELS = {
 };
 
 export function DebtListItem({ debt, onUpdate, onDelete, onRecordPayment, savingId, deletingId }) {
-  const [mode, setMode] = useState("view"); // 'view' | 'editing' | 'paying'
+  const [mode, setMode] = useState("view"); // 'view' | 'editing' | 'paying' | 'deleting'
   const [historyOpen, setHistoryOpen] = useState(false);
   const [paymentVersion, setPaymentVersion] = useState(0);
   const isSaving = savingId === debt.id;
@@ -44,6 +45,17 @@ export function DebtListItem({ debt, onUpdate, onDelete, onRecordPayment, saving
           }}
         />
       </div>
+    );
+  }
+
+  if (mode === "deleting") {
+    return (
+      <DeleteConfirm
+        label={debt.name}
+        deleting={isDeleting}
+        onCancel={() => setMode("view")}
+        onConfirm={() => onDelete(debt.id)}
+      />
     );
   }
 
@@ -92,7 +104,7 @@ export function DebtListItem({ debt, onUpdate, onDelete, onRecordPayment, saving
             <Pencil className="w-3.5 h-3.5" />
           </button>
           <button
-            onClick={() => onDelete(debt.id)}
+            onClick={() => setMode("deleting")}
             disabled={isDeleting}
             aria-label={`Delete ${debt.name}`}
             className="text-brand-gray hover:text-rose-600 transition-colors p-1 disabled:opacity-50"
@@ -121,7 +133,6 @@ export function DebtListItem({ debt, onUpdate, onDelete, onRecordPayment, saving
           </div>
         </div>
       </div>
-      {isDeleting && <div className="text-xs text-brand-gray mt-2">Deleting…</div>}
       <button
         onClick={() => setHistoryOpen((v) => !v)}
         className="mt-3 flex items-center gap-1 text-[11px] text-brand-gray hover:text-brand-navy transition-colors font-mono"

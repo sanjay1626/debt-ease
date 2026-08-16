@@ -24,7 +24,12 @@ export function AuthProvider({ children }) {
     session,
     user: session?.user ?? null,
     loading,
-    signUp: (email, password) => supabase.auth.signUp({ email, password }),
+    signUp: (email, password, fullName) =>
+      supabase.auth.signUp({
+        email,
+        password,
+        options: fullName ? { data: { full_name: fullName } } : undefined,
+      }),
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
     signOut: () => supabase.auth.signOut(),
     resetPasswordForEmail: (email) =>
